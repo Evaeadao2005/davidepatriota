@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jardim de Rosas Eterna 💕 David & Victor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink-light: #ffe6f2;
+            --pink-medium: #ff99cc;
+            --pink-dark: #cc3366;
+            --gold-accent: #ffd700;
+            --text-dark: #4a001f; /* Borgonha para contraste */
+            --text-light: #ffffff;
+            --font-script: 'Dancing Script', cursive;
+            --font-display: 'Playfair Display', serif;
+        }
+
+        /* --- Reset Básico e Fundo --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            color: var(--text-dark);
+            font-family: var(--font-display);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Fundo de Bokeh e Partículas de Coração */
+        .bokeh-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at center, rgba(255,230,242,0.8) 0%, rgba(255,153,204,0.3) 50%, rgba(204,51,102,0.1) 100%);
+        }
+
+        .heart-particle {
+            position: absolute;
+            background-color: var(--pink-medium);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatHeart 10s infinite ease-in-out;
+            transform: rotate(-45deg); /* Para formar o coração */
+            transition: transform 0.5s ease-in-out;
+            box-shadow: 0 0 8px rgba(255, 153, 204, 0.5);
+        }
+
+        .heart-particle::before, .heart-particle::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+        .heart-particle::before { top: -50%; left: 0; }
+        .heart-particle::after { left: 50%; top: 0; }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) rotate(-45deg) scale(0.5); opacity: 0; }
+            25% { opacity: 0.8; }
+            50% { transform: translateY(-500px) rotate(-45deg) scale(1); opacity: 0.4; }
+            100% { transform: translateY(-1000px) rotate(-45deg) scale(0.2); opacity: 0; }
+        }
+
+        /* --- Layout Geral do Conteúdo --- */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border: 2px solid var(--pink-medium);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Ornamentos nas bordas dos cards */
+        .content-card::before, .content-card::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--gold-accent);
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+        .content-card::before { top: -25px; left: -25px; }
+        .content-card::after { bottom: -25px; right: -25px; }
+
+        /* --- Títulos e Subtítulos --- */
+        .main-heading {
+            font-family: var(--font-script);
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: var(--pink-dark);
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sub-heading {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--pink-dark);
+            margin-bottom: 25px;
+            border-bottom: 2px dashed var(--pink-medium);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* --- Seção da Foto --- */
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 15px;
+            background-color: var(--pink-light);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: rotate(-3deg);
+            transition: transform 0.5s ease-in-out;
+        }
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        .photo-frame img {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+            border: 3px solid var(--gold-accent);
+        }
+        .photo-caption {
+            font-family: var(--font-script);
+            font-size: 1.5rem;
+            margin-top: 15px;
+            color: var(--pink-dark);
+            font-style: italic;
+        }
+
+        /* --- Seção da Letra --- */
+        .lyric-stanza {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            text-align: left;
+        }
+        .lyric-stanza strong {
+            display: block;
+            font-family: var(--font-script);
+            font-size: 1.8rem;
+            color: var(--pink-dark);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .chorus {
+            font-family: var(--font-script);
+            font-size: 1.9rem;
+            color: var(--pink-dark);
+            text-shadow: 1px 1px 3px rgba(255, 153, 204, 0.5);
+            line-height: 1.5;
+            text-align: center;
+        }
+        
+        /* --- Player de Música --- */
+        .music-player-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .music-player-container p {
+            font-family: var(--font-script);
+            font-size: 1.8rem;
+            color: var(--pink-dark);
+            margin-bottom: 15px;
+        }
+        audio {
+            width: 90%;
+            max-width: 450px;
+        }
+
+        /* --- Animações de Scroll --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.3s; }
+        .reveal-delay-2 { transition-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <div class="bokeh-background"></div>
+
+    <main>
+        <section class="content-card reveal">
+            <h1 class="main-heading">David & Victor</h1>
+            <p class="sub-heading">Meu amor, para você, a eterna melodia do nosso Jardim de Rosas.</p>
+        </section>
+
+        <section class="content-card reveal reveal-delay-1">
+            <h2 class="section-title">Nossa Primavera Infinita</h2>
+            <div class="photo-frame">
+                <img src="/davidepatriota.jpg" alt="David e Victor Juntos">
+                <p class="photo-caption">Onde o medo não entra e o juízo se cala.</p>
+            </div>
+            <p class="lyric-stanza">
+                <strong>David, em meu diário secreto...</strong>
+                Espelho, aço, repetição... antes eu construía um corpo para esconder a hesitação. Mas então, no toque de um segundo, você me apresentou a um outro mundo. Agora, em cada peso que levanto, eu só procuro a força para segurar nosso futuro, que é você.
+            </p>
+        </section>
+
+        <section class="content-card reveal reveal-delay-2">
+            <h2 class="section-title">O Hino do Nosso Coração</h2>
+            <div class="music-player-container">
+                <p>A melodia que sela nosso decreto...</p>
+                <audio controls src="/musica.mp3"></audio>
+            </div>
+            <p class="lyric-stanza chorus">
+                Apague as bandeiras, esqueça o que pregam lá fora!<br>
+                Nossa única pátria existe aqui e agora!<br>
+                Nesse quarto fechado, a sua pele é meu decreto!<br>
+                E o seu corpo em meu corpo é o meu hino particular, meu teto!
+            </p>
+        </section>
+
+        <section class="content-card reveal">
+            <h2 class="section-title">A Minha Transformação</h2>
+            <p class="lyric-stanza">
+                <strong>Victor, descobrindo o amor...</strong>
+                Eu marchava em avenidas de certezas fabricadas, promessas inflamadas, defendendo uma família num palanque de ilusão... mal sabia que a minha verdadeira família estava na sua mão. Seu rosto diferente me causou um arrepio e toda a minha estrutura virou um labirinto só para eu encontrar meu norte.
+            </p>
+             <p class="lyric-stanza">
+                <strong>A Ponte da Coragem:</strong>
+                Que o mundo nos julgue, que apontem, que condenem. As verdades deles já não detêm. Pois o medo se quebra, e a coragem tem seu preço: é te olhar nos olhos e encontrar meu endereço.
+            </p>
+            <p class="lyric-stanza chorus" style="margin-top: 40px;">
+                "Meu hino particular...<br>Sua pulsação... no meu ouvido...<br>Ordem e progresso... é adormecer contigo."
+            </p>
+        </section>
+        
+        <section class="content-card reveal reveal-delay-1" style="text-align: center;">
+            <p class="sub-heading" style="font-size: 2rem;">Com todo o meu amor, para sempre,<br>Seu David.</p>
+        </section>
+
+    </main>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Animação de Partículas de Coração Flutuantes ---
+        const bokehBackground = document.querySelector('.bokeh-background');
+        function createHeartParticle() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            
+            const size = Math.random() * 20 + 10; // Tamanho entre 10px e 30px
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.animationDuration = `${Math.random() * 8 + 10}s`; // Duração entre 10s e 18s
+            heart.style.animationDelay = `${Math.random() * 5}s`; // Atraso para iniciar
+
+            bokehBackground.appendChild(heart);
+
+            // Remove o coração depois que ele sai da tela para otimização
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+                createHeartParticle(); // Cria um novo para manter o fluxo
+            });
+        }
+
+        // Criar um número inicial de corações
+        for (let i = 0; i < 30; i++) {
+            createHeartParticle();
+        }
+
+        // --- Animações de Scroll para Revelar Conteúdo ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Para animar apenas uma vez
+                }
+            });
+        }, {
+            threshold: 0.1 // Ativa quando 10% do elemento está visível
+        });
+
+        const elementsToReveal = document.querySelectorAll('.reveal');
+        elementsToReveal.forEach(el => observer.observe(el));
+    });
+    </script>
+</body>
+</html>
